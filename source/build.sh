@@ -20,6 +20,6 @@ J
 cp assets/icon-*.png dist/ 2>/dev/null || true
 touch dist/.nojekyll
 node -e "
-const fs=require('fs'),c=require('crypto');const f=fs.readdirSync('dist').filter(x=>/\.(js|css|woff2|png|webmanifest|html)$/.test(x)&&x!=='sw.js');const h=c.createHash('md5');f.forEach(x=>h.update(fs.readFileSync('dist/'+x)));const v=h.digest('hex').slice(0,8);
+const fs=require('fs'),c=require('crypto');const f=fs.readdirSync('dist').filter(x=>/\.(js|css|woff2|png|webp|webmanifest|html)$/.test(x)&&x!=='sw.js');const h=c.createHash('md5');f.forEach(x=>h.update(fs.readFileSync('dist/'+x)));const v=h.digest('hex').slice(0,8);
 fs.writeFileSync('dist/sw.js','const V=\"trip-'+v+'\",F='+JSON.stringify(['./',...f.filter(x=>x!=='index.html')])+';\nself.addEventListener(\"install\",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:\"reload\"})))).then(()=>self.skipWaiting())));\nself.addEventListener(\"activate\",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(\"trip-\")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));\nself.addEventListener(\"fetch\",e=>{const u=new URL(e.request.url);if(e.request.method!==\"GET\"||u.origin!==location.origin)return;if(e.request.mode===\"navigate\"){e.respondWith(caches.match(\"./\").then(r=>r||fetch(e.request)));return}e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{if(n.ok){const k=n.clone();caches.open(V).then(c=>c.put(e.request,k))}return n})))});');console.log(v)"
 du -sh dist; ls -la dist | awk '{print $5,$9}'

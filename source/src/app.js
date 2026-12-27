@@ -18,7 +18,7 @@ const fmt=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padS
 /* 路由：記住上一頁的名字 */
 const NAME=r=>{const [a,b]=r.split('/');return a==='day'?`${DAYS.find(d=>d.id===b)?.date} 日行程`:({'':'行程大廳',special:'特別餐廳',bag:'備忘清單',tickets:'票券'}[a]||'行程大廳')};
 const cur=()=>location.hash.replace(/^#\/?/,'')||'';
-const mem={},open=new Set();let lobby,stage='out',edit=false,urls=[],dir=0,fileList=[];
+const mem={},open=new Set();let flat=false,lobby,stage='out',edit=false,urls=[],dir=0,fileList=[];
 history.scrollRestoration='manual';if(!history.state)history.replaceState({i:0},'');
 function go(r,o={}){if(r===cur()){if(o.stop)focusStop(o.stop);else scrollTo({top:0,behavior:'smooth'});return}
  mem[history.state?.i||0]=scrollY;const i=(history.state?.i||0)+1;history.pushState({i,prev:cur()},'','#/'+r);dir=o.tab?0:1;render(o)}
@@ -97,7 +97,8 @@ let toT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('o
 function paint(){const [a,b]=cur().split('/');document.body.dataset.who=st.who;view.innerHTML=a==='day'?vDay(b):a==='special'?vSpecial():a==='bag'?vBag():a==='tickets'?vTickets():vLobby();
  $$('.fold',view).forEach(f=>f.inert=!f.parentElement.classList.contains('open'));$$('#nav button').forEach(n=>n.setAttribute('aria-current',(n.dataset.go===(a==='day'||a==='special'?'':a))?'page':'false'));
  if(a==='tickets')paintFiles();document.title=(NAME(cur())==='行程大廳'?'':NAME(cur())+'｜')+'嘉義三日';
- lobby?.stop();if(!['day','special','bag','tickets'].includes(a)){const c=$('#cv');if(lobby){c.replaceWith(lobby.cv);lobby.start()}else{try{lobby=createLobby(c,st.who,say);lobby.cv=c;lobby.start();setTimeout(say,900)}catch(e){console.warn(e);$('.stg').classList.add('flat')}}}}
+ lobby?.stop();if(!['day','special','bag','tickets'].includes(a)){const c=$('#cv');if(flat)poser();else if(lobby){c.replaceWith(lobby.cv);lobby.start()}else{try{lobby=createLobby(c,st.who,say);lobby.cv=c;lobby.start();setTimeout(say,900)}catch(e){console.warn(e);flat=true;poser()}}}}
+const poser=()=>{const g=$('.stg');if(!g)return;$('#cv')?.remove();$('.pose')?.remove();const i=document.createElement('button');i.className='pose';i.setAttribute('aria-label',WHO[st.who]+'，點一下會說話');i.innerHTML=`<img src="hero-${st.who}.webp" alt="">`;i.onclick=say;g.prepend(i)};
 function render(o={}){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,d=dir;edit=false;if(o.stage)stage=o.stage;paint();
  const D=DAYS.find(x=>cur()==='day/'+x.id),n=tw();
  if(o.stop)focusStop(o.stop,true);else if(o.y!==undefined)scrollTo(0,o.y);else{scrollTo(0,0);if(D&&D.iso===n.iso){const s=[...D.stops].reverse().find(x=>M(x.t)<=n.m);if(s)$('#s-'+s.id)?.scrollIntoView({block:'center'})}}
@@ -110,7 +111,7 @@ document.addEventListener('click',e=>{const pin=e.target.closest('[data-pin]');i
  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go,{tab:g.closest('#nav'),stop:g.dataset.stop,stage:g.dataset.stage});
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,w=st.who;
  if(a==='back')back();
- else if(a==='who'){st.who=w==='qin'?'pan':'qin';save();document.body.dataset.who=st.who;$$('.tog').forEach(t=>t.setAttribute('aria-checked',st.who==='pan'));lobby?.set(st.who);if($('#cv')||lobby?.cv?.isConnected){lobby?.cv?.setAttribute('aria-label',WHO[st.who]+'的 3D 人物，點一下會打招呼');say.i=-1;setTimeout(say,650)}if(cur()==='bag')setTimeout(()=>{if(cur()==='bag')keep(()=>{})},240)}
+ else if(a==='who'){st.who=w==='qin'?'pan':'qin';save();document.body.dataset.who=st.who;$$('.tog').forEach(t=>t.setAttribute('aria-checked',st.who==='pan'));lobby?.set(st.who);if(flat){poser();setTimeout(say,300)}if($('#cv')||lobby?.cv?.isConnected){lobby?.cv?.setAttribute('aria-label',WHO[st.who]+'的 3D 人物，點一下會打招呼');say.i=-1;setTimeout(say,650)}if(cur()==='bag')setTimeout(()=>{if(cur()==='bag')keep(()=>{})},240)}
  else if(a==='fold'){const el=b.closest('[data-k]');setFold(el,!el.classList.contains('open'))}
  else if(a==='pick'){const D=DAYS.find(x=>x.id===b.dataset.day),s=D.stops.find(x=>x.id===b.dataset.s),k=key(D,s);st.picks[k]=id;save();open.delete(k+'~'+id);open.delete(k+'+');open.add(k);keep(()=>{});focusStop(s.id);toast(`${D.date} ${s.kind}換成${SHOPS[id].n}`)}
  else if(a==='done'){st.done[id]=!st.done[id];save();b.setAttribute('aria-checked',!!st.done[id]);b.closest('li').classList.toggle('dn',!!st.done[id])}
