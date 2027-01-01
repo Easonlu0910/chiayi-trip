@@ -39,15 +39,15 @@ export const DAYS=[
  {id:'dinner',t:'19:30',kind:'晚餐',ic:'soup',shop:'yitong',alts:['duoli','jiashan','jinyuan','tiyuguan','aloushi','chaoshou','rouyuan','caoyu'],tip:'今晚不逛夜市，坐下來吃。元旦想吃「要先訂位」的店，最晚 12/31 就打電話。'},
  {id:'spa',t:'21:00',kind:'休息',ic:'bath',title:'飯店放鬆',line:'走了一整天，早點睡',ll:HOTEL},
 ]},
-{id:'0102',date:'1/2',wd:'六',iso:'2027-01-02',name:'慢慢回家',sum:'伴手禮、木屋散步、火車站前午餐',map:'city',stops:[
- {id:'bfast',t:'08:30',kind:'早餐',ic:'coffee',title:'飯店早餐',line:'睡飽再下樓',ll:HOTEL,facts:[['提醒','供應時間入住時問一下']]},
- {id:'gift',t:'09:30',kind:'伴手禮',ic:'gift',shop:'haonong2',alts:['fuyi','baixue'],tip:'騎車約 6 分。這家 09:00 就開，不用等文化店中午開門。'},
- {id:'puff',t:'10:00',kind:'伴手禮',ic:'gift',shop:'maoweiba',tip:'離垂楊店騎車約 2 分。泡芙常提早賣完，一開門就去。'},
- {id:'out',t:'10:35',kind:'退房',ic:'luggage',title:'收行李、退房',line:'11:00 前退房，行李先寄放櫃檯',ll:HOTEL,go:['bag','home','打開回家清單'],facts:[['地址','嘉義市東區忠孝路 306 號'],['電話','05-275-3333']],ticket:'hotel'},
- {id:'walk',t:'10:50',kind:'散步',ic:'camera',shop:'hinoki',alts:['beimen'],tip:'走路約 5 分。北門車站就在飯店隔壁，一起逛剛好。'},
- {id:'bag',t:'11:30',kind:'飯店',ic:'luggage',title:'拿行李，騎去火車站',line:'騎車約 7 分，路上加油',ll:HOTEL,facts:[['再看一眼','證件、充電器、伴手禮都在不在']]},
- {id:'bike',t:'11:45',kind:'還車',ic:'motorbike',shop:'doufeng',ticket:'bike',tip:'加好油、清空置物箱，安全帽和鑰匙一起還。行李可以先放店裡，去對面吃飯。'},
- {id:'lunch',t:'11:55',kind:'午餐',ic:'soup',shop:'chetou',tbd:true,alts:['sanya','gezailai','gongyuan','shuijing','liangwan','sanhe','toujia','bagu','xinyi','juzi'],tip:'就在還車的旁邊，不用再跑一趟。想吃別家，要在還車前先吃完。'},
+{id:'0102',date:'1/2',wd:'六',iso:'2027-01-02',name:'慢慢回家',sum:'三溫暖、伴手禮、林聰明',map:'city',stops:[
+ {id:'spa',t:'07:30',kind:'放鬆',ic:'bath',title:'飯店三溫暖',line:'06:30–10:00 開放，泡約 45 分',ll:HOTEL},
+ {id:'bfast',t:'08:20',kind:'早餐',ic:'coffee',title:'飯店早餐',line:'吃少一點，留肚子給林聰明',ll:HOTEL,facts:[['提醒','今晚先跟櫃檯確認供應時間']]},
+ {id:'out',t:'09:00',kind:'退房',ic:'luggage',title:'收行李，09:30 退房',line:'行李直接帶走，不用再回飯店',ll:HOTEL,go:['bag','home','打開回家清單'],facts:[['地址','嘉義市東區忠孝路 306 號'],['電話','05-275-3333']],ticket:'hotel'},
+ {id:'bag',t:'09:45',kind:'寄行李',ic:'luggage',title:'行李先寄放兜風',line:'騎車約 7 分，順便跟店家說 12:30 還車',ll:[23.47843,120.44166],map:'兜風機車出租店',facts:[['不能寄放','改寄飯店櫃檯，12:00 就要離開林聰明，先回飯店拿']]},
+ {id:'puff',t:'10:00',kind:'伴手禮',ic:'gift',shop:'maoweiba',tip:'10:00 開門。泡芙常提早賣完，先來這家。'},
+ {id:'gift',t:'10:20',kind:'伴手禮',ic:'gift',shop:'haonong2',alts:['fuyi','baixue'],tip:'離貓尾巴騎車約 2 分。最晚 10:40 離開，去林聰明排隊。'},
+ {id:'lunch',t:'10:50',at:'11:30',kind:'午餐',ic:'soup',shop:'lin',alts:['chetou','sanya','gezailai'],tip:'11:30 開門，提早約 40 分去排。11:50 還沒坐到就別等了，先去還車，吃對面的嘉義車頭火雞肉飯。12:10 一定要離開。'},
+ {id:'bike',t:'12:25',kind:'還車',ic:'motorbike',shop:'doufeng',ticket:'bike',tip:'路上先加好油。還車、拿行李，12:35 走去後站搭公車。'},
  {id:'brt',t:'12:40',kind:'交通',ic:'bus',title:'搭高鐵快捷公車（BRT）去高鐵站',line:'火車站後站上車，在「高鐵嘉義站」下車',nav:'嘉義市轉運中心',facts:[['在哪上車','火車站後站 1 樓的「嘉義市轉運中心」，看「往高鐵」的站牌'],['怎麼過去','從前站拿免費的「後站通行券」進站，走天橋到後站，下 1 樓'],['搭哪一班','7211，約 12:45–12:50 到站，約 13:20 到高鐵站'],['最晚這班','7212，13:00 發車，約 13:30 到高鐵站。再晚就改搭計程車'],['在哪下車','「高鐵嘉義站」，下車就是 2 號出口'],['車資','給司機看當天高鐵票就免費'],['計程車','約 25–35 分、$415–500']],live:1,ticket:'brt'},
  {id:'hsrshop',t:'13:25',kind:'高鐵站',ic:'store',shop:'sanmulin',alts:['jiuzhennan','sunnyhill','ardour'],tip:'高鐵站裡就能買吃的和伴手禮，早到可以慢慢挑。'},
  {id:'hsr',t:'14:00',kind:'交通',ic:'train-front',title:'高鐵 830 回家',line:'高鐵嘉義站發車',facts:[['提醒','13:45 前進月台比較從容']],ticket:'hsr2'},
@@ -55,8 +55,8 @@ export const DAYS=[
 export const HOTEL_LL=HOTEL;
 export const TICKETS=[
  {id:'hsr1',day:0,t:'11:54',ic:'train-front',name:'高鐵 817 車次',from:'出發站',to:'嘉義',when:'11:54 到嘉義',place:'月台照車票',map:'高鐵嘉義站',bring:'高鐵票，搭 BRT 也要用',links:[['高鐵官網','https://www.thsrc.com.tw/']]},
- {id:'brt',day:0,t:'12:00',ic:'bus',name:'高鐵快捷公車（BRT）',from:'高鐵嘉義站',to:'嘉義市轉運中心',when:'12/31 約 12:00 搭 7212；1/2 約 12:45 搭 7211',place:'高鐵站 2 號出口，「往嘉義」那一側',map:'高鐵嘉義站 2號出口',bring:'當天高鐵票，免費搭'},
- {id:'bike',day:0,t:'12:45',ic:'motorbike',name:'機車',from:'取車',to:'1/2 還車',when:'12/31 12:45 取，1/2 11:45 還',place:'兜風機車，中正路 713 號',map:'兜風機車出租店 嘉義市西區中正路713號',bring:'身分證、駕照',tel:'05-227-2345',line:'@q052272345',msg:1,todo:'用 LINE 預約 2 天，問清楚跨年總價'},
+ {id:'brt',day:0,t:'12:00',ic:'bus',name:'高鐵快捷公車（BRT）',from:'高鐵嘉義站',to:'嘉義市轉運中心',when:'12/31 約 12:00 搭 7212；1/2 約 12:45 搭 7211，最晚 13:00 搭 7212',place:'高鐵站 2 號出口，「往嘉義」那一側',map:'高鐵嘉義站 2號出口',bring:'當天高鐵票，免費搭'},
+ {id:'bike',day:0,t:'12:45',ic:'motorbike',name:'機車',from:'取車',to:'1/2 還車',when:'12/31 12:45 取，1/2 12:30 還',place:'兜風機車，中正路 713 號',map:'兜風機車出租店 嘉義市西區中正路713號',bring:'身分證、駕照',tel:'05-227-2345',line:'@q052272345',msg:1,todo:'用 LINE 預約 2 天，問清楚跨年總價'},
  {id:'tile',day:0,t:'14:00',ic:'camera',name:'花磚博物館',from:'現場買票',to:'約 $100',when:'10:00–17:00',place:'林森西路 282 號',map:'台灣花磚博物館',bring:'門票可抵 $50 消費，票根留著'},
  {id:'hotel',day:0,t:'15:00',ic:'bed-double',name:'煙波城行 阿里山北門館',from:'12/31 入住',to:'1/2 退房',when:'15:00 後入住，11:00 前退房',place:'忠孝路 306 號',map:'煙波城行 阿里山北門館 嘉義市東區忠孝路306號',tel:'05-275-3333',bring:'身分證、訂房資料',todo:'入住時跟櫃檯說好，1/1 00:20 拿早餐餐盒'},
  {id:'charter',day:1,t:'00:30',ic:'car-taxi-front',name:'包車上阿里山',from:'嘉義市區',to:'阿里山',when:'00:30 上車',place:'照山海樂的通知',bring:'司機電話先存好',todo:'前一天跟山海樂確認上車地點'},
@@ -74,13 +74,11 @@ export const SPECIAL=[
  {g:'想改吃這家，要先訂',list:[
   {s:'duoli',d:1,stop:'dinner',act:'店面小要先訂；離 1/1 下車的地方走路約 5 分'},
   {s:'jinyuan',d:1,stop:'dinner',act:'建議先訂，1/1 只有晚上開'},
-  {s:'tiyuguan',d:1,stop:'dinner',act:'可以訂位，到了仍可能要等'},
-  {s:'juzi',d:2,stop:'lunch',act:'一定要先訂，沒訂幾乎沒位子'},
-  {s:'xinyi',d:2,stop:'lunch',act:'假日務必先訂，部分菜色要提前說'}]},
+  {s:'tiyuguan',d:1,stop:'dinner',act:'可以訂位，到了仍可能要等'}]},
  {g:'先打電話，可以少排隊',list:[
   {s:'yuxiang',d:0,stop:'night',act:'先打電話點好，到了直接拿'}]},
 ];
-export const BIKE_MSG='你好，想預約機車：\n12/31（四）中午 12:45 取車\n1/2（六）中午 11:45 還車\n125cc 一台，兩個人騎，安全帽兩頂\n\n想請問：\n1. 跨年兩天的總價\n2. 行李可以寄放嗎（12/31 到下午 3 點半、1/2 中午吃飯時）\n3. 要帶哪些證件\n4. 有沒有手機架和雨衣\n謝謝！';
+export const BIKE_MSG='你好，想預約機車：\n12/31（四）中午 12:45 取車\n1/2（六）中午 12:30 還車\n125cc 一台，兩個人騎，安全帽兩頂\n\n想請問：\n1. 跨年兩天的總價\n2. 行李可以寄放嗎（12/31 到下午 3 點半、1/2 中午吃飯時）\n3. 要帶哪些證件\n4. 有沒有手機架和雨衣\n謝謝！';
 const base={
  out:[['證件票券',['身分證','健保卡','高鐵票','觀日列車紙本票','阿里山門票','FunTOUR 乘車 QR code','現金（很多小吃只收現金）','信用卡']],
   ['電子',['手機','充電器、充電線','行動電源','耳機']],
